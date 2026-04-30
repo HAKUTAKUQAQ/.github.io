@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>烁威光电 - 新一代空间宇航电源技术领军企业</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-glow {
+                text-shadow: 0 0 10px rgba(66, 153, 225, 0.8), 0 0 20px rgba(66, 153, 225, 0.5);
+            }
+            /* 封面背景图：替换为本地背景.png */
+            .bg-star {
+                background: url('背景.png') no-repeat center center fixed;
+                background-size: cover;
+                background-color: #00001a;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 255, 0.2), 0 8px 10px -6px rgba(0, 0, 255, 0.2);
+            }
+            .product-img {
+                width: 100%;
+                height: 420px;
+                object-fit: contain;
+                background: #0a192f;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cosmic: {
+                            dark: '#00001a',
+                            blue: '#0a192f',
+                            light: '#8ab4f8'
+                        },
+                        solar: {
+                            primary: '#1a73e8',
+                            secondary: '#00c6ff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cosmic-dark text-white overflow-x-hidden">
+    <!-- 导航栏 -->
+    <nav class="fixed w-full z-50 bg-cosmic-dark/80 backdrop-blur-md border-b border-solar-primary/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="text-solar-secondary text-3xl font-bold">SOLARVERSE</div>
+                <span class="text-white text-xl font-light">烁威光电</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-solar-secondary transition-colors">关于我们</a>
+                <a href="#technology" class="hover:text-solar-secondary transition-colors">核心技术</a>
+                <a href="#product" class="hover:text-solar-secondary transition-colors">产品矩阵</a>
+                <a href="#cooperation" class="hover:text-solar-secondary transition-colors">产学研合作</a>
+                <a href="#contact" class="hover:text-solar-secondary transition-colors">联系我们</a>
+            </div>
+            <button class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 封面Banner：背景图为本地【背景.png】 -->
+    <header class="relative h-screen flex items-center justify-center bg-star">
+        <div id="satellite-container" class="absolute w-full h-full opacity-30"></div>
+        <div class="container mx-auto px-6 text-center z-10">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-bold text-white text-glow mb-4">
+                Boundless Universe <br class="md:hidden">Endless Solarverse
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.5rem)] text-cosmic-light mb-8 max-w-3xl mx-auto">
+                宇宙无边浩瀚 · 烁威无限可能
+            </p>
+            <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-solar-primary to-solar-secondary rounded-lg font-medium hover:opacity-90 transition-opacity">
+                商务合作
+            </a>
+        </div>
+        <div class="absolute bottom-10 left-0 right-0 text-center animate-bounce">
+            <i class="fa fa-angle-down text-3xl text-solar-secondary"></i>
+        </div>
+    </header>
+
+    <!-- 公司简介 -->
+    <section id="about" class="py-20 bg-cosmic-blue/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-solar-secondary mb-4">公司简介</h2>
+                <div class="w-20 h-1 bg-solar-primary mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg mb-4">
+                        北京烁威光电成立于2023年4月，是国内最早布局太空级钙钛矿技术的领军企业，拥有国家高新技术企业等多项资质认证。公司聚焦宇航级钙钛矿电池片、太阳翼及太空电源系统研发制造，为商业航天等场景提供高性价比的能源解决方案。
+                    </p>
+                    <p class="text-lg mb-6">
+                        公司由北京市属背景的钙钛矿、航天领域专家牵头组建，获院士团队支持；首席科学家曾担任NASA项目评审专家，作为唯一企业参与空间电源全国重点实验室授牌的柔性光伏联合实验室，与多家上下游单位达成战略合作，构建起全链条产业化体系。
+                    </p>
+                </div>
+                <div class="relative">
+                    <img src="企业实力图.png" alt="烁威光电企业实力" class="rounded-lg shadow-2xl w-full card-hover">
+                    <div class="absolute -bottom-5 -left-5 bg-solar-primary/80 p-4 rounded-lg backdrop-blur-sm">
+                        <p class="font-bold">2023年成立</p>
+                        <p class="text-sm">国内最早布局太空钙钛矿技术</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心技术 -->
+    <section id="technology" class="py-20 bg-cosmic-dark">
+        <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-solar-secondary mb-4">核心技术</h2>
+            <div class="w-20 h-1 bg-solar-primary mx-auto mt-4"></div>
+        </div>
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8">
+            <div class="bg-cosmic-blue/30 rounded-lg p-6 border border-solar-primary/20 card-hover">
+                <div class="w-16 h-16 bg-solar-primary/20 rounded-full flex items-center justify-center mb-6">
+                    <i class="fa fa-microchip text-solar-secondary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">钙钛矿材料体系</h3>
+                <p class="text-gray-300">开发极端环境钙钛矿材料与器件优化策略，自研太空复合基底，提升材料KFZ及光学性能，适配太空极端环境。</p>
+            </div>
+            <div class="bg-cosmic-blue/30 rounded-lg p-6 border border-solar-primary/20 card-hover">
+                <div class="w-16 h-16 bg-solar-primary/20 rounded-full flex items-center justify-center mb-6">
+                    <i class="fa fa-space-shuttle text-solar-secondary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">太空环境适配</h3>
+                <p class="text-gray-300">掌握抗辐照、高低温适配技术，完成太空环境模拟测试，具备在轨搭载验证能力，适配各类太空应用场景。</p>
+            </div>
+            <div class="bg-cosmic-blue/30 rounded-lg p-6 border border-solar-primary/20 card-hover">
+                <div class="w-16 h-16 bg-solar-primary/20 rounded-full flex items-center justify-center mb-6">
+                    <i class="fa fa-shield text-solar-secondary text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">宇航级封装</h3>
+                <p class="text-gray-300">拥有宇航级封装工艺及抗辐照特性，实现高水汽阻隔与离子钝化，适配太空极端环境，保障产品稳定服役。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品矩阵：本地产品图需放入同目录，按文件名替换 -->
+    <section id="product" class="py-20 bg-cosmic-blue/50">
+        <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-solar-secondary mb-4">产品矩阵</h2>
+        </div>
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8">
+            <!-- 天垣系列：本地图【天垣.png】 -->
+            <div class="bg-cosmic-dark/60 rounded-lg overflow-hidden card-hover">
+                <img src="天垣.png" alt="御曦·天垣" class="product-img">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-solar-secondary">御曦·天垣</h3>
+                    <p class="text-gray-300">轻量化刚性钙钛矿电池片，易制备、低成本、轻量化，目前正在开展常态化卫星搭载测试，加速产业化落地。</p>
+                    <a href="#" class="text-solar-primary hover:text-solar-secondary transition-colors mt-4 inline-block">
+                        了解更多 <i class="fa fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- 垂云系列：本地图【垂云.png】 -->
+            <div class="bg-cosmic-dark/60 rounded-lg overflow-hidden card-hover">
+                <img src="垂云.png" alt="御曦·垂云" class="product-img">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-solar-secondary">御曦·垂云</h3>
+                    <p class="text-gray-300">宇航级柔性钙钛矿太阳翼，高收纳比、高能质比、可卷曲，适配微小卫星及大型航天器的能源需求。</p>
+                    <a href="#" class="text-solar-primary hover:text-solar-secondary transition-colors mt-4 inline-block">
+                        了解更多 <i class="fa fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- 太素系列：本地图【太素.png】 -->
+            <div class="bg-cosmic-dark/60 rounded-lg overflow-hidden card-hover">
+                <img src="太素.png" alt="御曦·太素" class="product-img">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-solar-secondary">御曦·太素</h3>
+                    <p class="text-gray-300">太空电源系统集成方案，高效率、低成本、抗辐射，为商业卫星提供一体化能源解决方案。</p>
+                    <a href="#" class="text-solar-primary hover:text-solar-secondary transition-colors mt-4 inline-block">
+                        了解更多 <i class="fa fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产学研合作：本地场景图需放入同目录，按文件名替换 -->
+    <section id="cooperation" class="py-20 bg-cosmic-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-solar-secondary mb-4">产学研联动</h2>
+                <div class="w-20 h-1 bg-solar-primary mx-auto mt-4"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-flask text-solar-secondary mr-3"></i> 重点实验室共建
+                        </h3>
+                        <p class="text-gray-300">作为唯一企业，与上海空间电源研究所、西工大等机构高校，共建空间电源全国重点实验室授牌联合实验室，开展核心技术攻关。</p>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-graduation-cap text-solar-secondary mr-3"></i> 校企合作深化
+                        </h3>
+                        <p class="text-gray-300">与北京大学、上海交通大学、西北工业大学、北京航空航天大学等知名高校深度合作，推动人才培养与技术研发融合。</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-link text-solar-secondary mr-3"></i> 产业协同发展
+                        </h3>
+                        <p class="text-gray-300">与上下游企业达成深度合作，完善太空光伏产业链布局，推动各环节实现优势互补、资源整合、协同发展。</p>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <!-- 商业航天：本地图【火箭.png】 -->
+                    <div class="bg-cosmic-blue/30 rounded-lg p-6 border border-solar-primary/20 card-hover">
+                        <h3 class="text-xl font-bold mb-3">应用场景-商业航天</h3>
+                        <p class="text-gray-300 mb-4">依托钙钛矿电池芯片优势，为商业卫星及卫星星座提供优质空间能源解决方案，助力低成本卫星规模化部署与商业航天产业高质量发展。</p>
+                        <img src="火箭.png" alt="商业航天应用" class="rounded-lg w-full mt-4">
+                    </div>
+                    <!-- 太空算力：本地图【地球科技.png】 -->
+                    <div class="bg-cosmic-blue/30 rounded-lg p-6 border border-solar-primary/20 card-hover">
+                        <h3 class="text-xl font-bold mb-3">应用场景-太空算力</h3>
+                        <p class="text-gray-300 mb-4">聚焦太空算力，提供“电池芯片+太阳翼+储能”的能源支撑，结合极端环境适配技术，保障能源稳定供应。</p>
+                        <img src="地球科技.png" alt="太空算力应用" class="rounded-lg w-full mt-4">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-cosmic-blue/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-solar-secondary mb-4">联系我们</h2>
+                <div class="w-20 h-1 bg-solar-primary mx-auto mt-4"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-cosmic-dark/60 rounded-lg p-8 border border-solar-primary/20">
+                    <h3 class="text-2xl font-bold mb-6">商务合作</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fa fa-envelope text-solar-secondary text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">联系邮箱</h4>
+                                <p class="text-gray-300">solarverse@solarverse.com.cn</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa fa-map-marker text-solar-secondary text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">公司地址</h4>
+                                <p class="text-gray-300">北京市大兴区宏达南路3号院中核261科创园</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa fa-handshake-o text-solar-secondary text-xl mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">合作方向</h4>
+                                <p class="text-gray-300">技术输出、资本合作、搭载测试、销售代理</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 公司地址图：本地图【地址图.png】 -->
+                    <div class="mt-8">
+                        <img src="地址图.png" alt="公司地址" class="rounded-lg w-full">
+                    </div>
+                </div>
+                <div>
+                    <form class="bg-cosmic-dark/60 rounded-lg p-8 border border-solar-primary/20">
+                        <h3 class="text-2xl font-bold mb-6">留言咨询</h3>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2" for="name">姓名</label>
+                            <input class="w-full bg-cosmic-blue/20 border border-solar-primary/30 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-solar-secondary" type="text" id="name" placeholder="请输入您的姓名">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2" for="email">邮箱</label>
+                            <input class="w-full bg-cosmic-blue/20 border border-solar-primary/30 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-solar-secondary" type="email" id="email" placeholder="请输入您的邮箱">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2" for="phone">电话</label>
+                            <input class="w-full bg-cosmic-blue/20 border border-solar-primary/30 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-solar-secondary" type="tel" id="phone" placeholder="请输入您的电话">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2" for="message">留言内容</label>
+                            <textarea class="w-full bg-cosmic-blue/20 border border-solar-primary/30 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-solar-secondary h-32" id="message" placeholder="请输入您的咨询内容"></textarea>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-solar-primary to-solar-secondary rounded-lg px-4 py-3 font-medium hover:opacity-90 transition-opacity" type="submit">
+                            提交留言
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-cosmic-dark py-12 border-t border-solar-primary/20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <div class="text-solar-secondary text-2xl font-bold">SOLARVERSE</div>
+                        <span class="text-white text-lg font-light">烁威光电</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">新一代空间宇航电源技术领军企业</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-solar-secondary transition-colors">
+                        <i class="fa fa-weixin text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-solar-secondary transition-colors">
+                        <i class="fa fa-weibo text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-solar-secondary transition-colors">
+                        <i class="fa fa-linkedin text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 北京烁威光电科技有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 3D卫星动画脚本 -->
+    <script>
+        function initSatellite() {
+            const container = document.getElementById('satellite-container');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+            camera.position.z = 5;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            const satelliteGroup = new THREE.Group();
+            const bodyGeometry = new THREE.CylinderGeometry(0.3, 0.3, 1, 32);
+            const bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x8ab4f8, shininess: 100 });
+            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+            satelliteGroup.add(body);
+
+            const panelGeometry = new THREE.PlaneGeometry(2, 0.5);
+            const panelMaterial = new THREE.MeshPhongMaterial({ color: 0x1a73e8, transparent: true, opacity: 0.8 });
+            const panel1 = new THREE.Mesh(panelGeometry, panelMaterial);
+            panel1.position.set(1, 0, 0);
+            satelliteGroup.add(panel1);
+            const panel2 = new THREE.Mesh(panelGeometry, panelMaterial);
+            panel2.position.set(-1, 0, 0);
+            satelliteGroup.add(panel2);
+            scene.add(satelliteGroup);
+
+            const ambientLight = new THREE.AmbientLight(0x404040);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 3, 5);
+            scene.add(directionalLight);
+
+            function animate() {
+                requestAnimationFrame(animate);
+                satelliteGroup.rotation.x += 0.005;
+                satelliteGroup.rotation.y += 0.008;
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                const newWidth = container.clientWidth;
+                const newHeight = container.clientHeight;
+                camera.aspect = newWidth / newHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(newWidth, newHeight);
+            });
+        }
+        window.addEventListener('load', initSatellite);
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
